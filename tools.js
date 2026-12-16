@@ -1,4 +1,5 @@
 (function(){
+var _s=document.createElement("script");_s.src="site.js";document.body.appendChild(_s);
 function n(x){return (Math.round(x*100)/100).toLocaleString("en-US")}
 function pm(a,r,y){var q=r/1200,k=y*12;return q?a*q/(1-Math.pow(1+q,-k)):a/k}
 var T={
@@ -14,7 +15,7 @@ roi:{k:"Return on investment",f:[["i","Amount invested",10000],["e","Final value
 margin:{k:"Profit margin",f:[["c","Cost",60],["r","Selling price",100]],c:function(v,m){return [n((v.r-v.c)/v.r*100)+"%",["Markup",n((v.r-v.c)/v.c*100)+"%"],["Profit",m(v.r-v.c)]]}}
 };
 var app=document.getElementById("app"),t=T[app.dataset.t];
-var h='<section class="result" aria-live="polite"><div class="k">'+t.k+'</div><div class="big" id="main">0</div><div class="three" style="grid-template-columns:1fr 1fr"><div><b id="a">0</b><span id="al"></span></div><div><b id="b">0</b><span id="bl"></span></div></div></section><div id="ad-slot"></div><fieldset><legend>Your numbers</legend>';
+var h='<section class="result" aria-live="polite"><div class="k">'+t.k+'</div><div class="big notranslate" id="main">0</div><div class="three notranslate" style="grid-template-columns:1fr 1fr"><div><b id="a">0</b><span id="al"></span></div><div><b id="b">0</b><span id="bl"></span></div></div></section><div id="ad-slot"></div><fieldset><legend>Your numbers</legend>';
 if(t.cur!==false)h+='<label for="cur">Currency</label><select id="cur"><option value="USD">USD ($)</option><option value="EUR">EUR (\u20ac)</option><option value="GBP">GBP (\u00a3)</option><option value="AED">AED</option><option value="UZS">UZS (so\u2019m)</option></select>';
 h+='<div class="row">';
 t.f.forEach(function(x){h+='<div><label for="'+x[0]+'">'+x[1]+'</label><input id="'+x[0]+'" type="number" inputmode="decimal" value="'+x[2]+'"></div>'});

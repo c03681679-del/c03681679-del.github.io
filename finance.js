@@ -8,12 +8,12 @@ c:function(v){var r=v.rate/1200,n=v.yrs*12,g=Math.pow(1+r,n),fv=v.amt*g+(r?v.mo*
 goal:{k:"Save per month",f:[["tgt","Savings goal",20000],["amt","Already saved",1000],["rate","Annual interest rate, %",4],["yrs","Years to reach goal",3]],
 c:function(v){var r=v.rate/1200,n=v.yrs*12,g=Math.pow(1+r,n),need=v.tgt-v.amt*g,m=need<=0?0:(r?need*r/(g-1):need/n),fv=v.amt*g+(r?m*(g-1)/r:m*n);return [m,["You contribute",v.amt+m*n],["Interest earned",fv-v.amt-m*n]]}}
 };
-var L=[["loan-payment-calculator.html","Loan payment"],["compound-interest-calculator.html","Compound interest"],["savings-goal-calculator.html","Savings goal"],["index.html","Freelance hourly rate"]];
+var L=[["loan-payment-calculator.html","Loan payment"],["compound-interest-calculator.html","Compound interest"],["savings-goal-calculator.html","Savings goal"],["freelance-rate-calculator.html","Freelance hourly rate"]];
 var app=document.getElementById("app"),t=T[app.dataset.t];
 var h='<section class="result" aria-live="polite"><div class="k">'+t.k+'</div><div class="big notranslate" id="main">0</div><div class="three notranslate" style="grid-template-columns:1fr 1fr"><div><b id="a">0</b><span id="al"></span></div><div><b id="b">0</b><span id="bl"></span></div></div></section><div id="ad-slot"></div>';
 h+='<fieldset><legend>Your numbers</legend><label for="cur">Currency</label><select id="cur"><option value="USD">USD ($)</option><option value="EUR">EUR (\u20ac)</option><option value="GBP">GBP (\u00a3)</option><option value="AED">AED</option><option value="UZS">UZS (so\u2019m)</option></select><div class="row">';
 t.f.forEach(function(x){h+='<div><label for="'+x[0]+'">'+x[1]+'</label><input id="'+x[0]+'" type="number" inputmode="decimal" value="'+x[2]+'"></div>'});
-h+='</div></fieldset><p class="note"><b>More calculators:</b><br>'+L.map(function(p){return '<a href="'+p[0]+'">'+p[1]+'</a>'}).join(" \u00b7 ")+'</p><p class="note"><a href="calculators.html">All calculators</a> \u00b7 <a href="privacy.html">Privacy policy</a></p><p class="note">Estimates only, not financial advice. Real offers may include fees, taxes and different compounding rules.</p>';
+h+='</div></fieldset><p class="note"><b>More calculators:</b><br>'+L.map(function(p){return '<a href="'+p[0]+'">'+p[1]+'</a>'}).join(" \u00b7 ")+'</p><p class="note"><a href="index.html">All calculators</a> \u00b7 <a href="privacy.html">Privacy policy</a></p><p class="note">Estimates only, not financial advice. Real offers may include fees, taxes and different compounding rules.</p>';
 app.innerHTML=h;
 var cur=document.getElementById("cur");
 function fmt(n){var c=cur.value;try{return new Intl.NumberFormat("en-US",{style:"currency",currency:c,maximumFractionDigits:c==="UZS"?0:2}).format(n)}catch(e){return Math.round(n)+" "+c}}

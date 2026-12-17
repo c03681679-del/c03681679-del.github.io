@@ -19,7 +19,7 @@ var h='<section class="result" aria-live="polite"><div class="k">'+t.k+'</div><d
 if(t.cur!==false)h+='<label for="cur">Currency</label><select id="cur"><option value="USD">USD ($)</option><option value="EUR">EUR (\u20ac)</option><option value="GBP">GBP (\u00a3)</option><option value="AED">AED</option><option value="UZS">UZS (so\u2019m)</option></select>';
 h+='<div class="row">';
 t.f.forEach(function(x){h+='<div><label for="'+x[0]+'">'+x[1]+'</label><input id="'+x[0]+'" type="number" inputmode="decimal" value="'+x[2]+'"></div>'});
-h+='</div></fieldset><p class="note"><a href="calculators.html">All calculators</a> \u00b7 <a href="index.html">Freelance hourly rate</a> \u00b7 <a href="privacy.html">Privacy policy</a></p><p class="note">Estimates only, not financial, tax or medical advice.</p>';
+h+='</div></fieldset><p class="note"><a href="index.html">All calculators</a> \u00b7 <a href="freelance-rate-calculator.html">Freelance hourly rate</a> \u00b7 <a href="privacy.html">Privacy policy</a></p><p class="note">Estimates only, not financial, tax or medical advice.</p>';
 app.innerHTML=h;
 var cur=document.getElementById("cur");
 function m(x){var c=cur?cur.value:"USD";try{return new Intl.NumberFormat("en-US",{style:"currency",currency:c,maximumFractionDigits:c==="UZS"?0:2}).format(x)}catch(e){return n(x)+" "+c}}
